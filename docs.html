@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PoolLab — التوثيق | Eng Amer Karim</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/pool.css" />
+<style>
+  .doc { max-width: 880px; margin: 0 auto; padding: 36px 18px 70px; }
+  .doc h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 6px; }
+  .doc .sub { color: var(--mut); margin: 0 0 26px; }
+  .doc h2 { font-size: 1.15rem; margin: 32px 0 10px; border-inline-start: 3px solid var(--lime); padding-inline-start: 12px; }
+  .doc p, .doc li { color: var(--tx); }
+  .doc code { background: var(--card2); border: 1px solid var(--ln); border-radius: 6px; padding: 1px 6px; direction: ltr; display: inline-block; font-size: .86em; }
+  .doc pre { background: var(--card); border: 1px solid var(--ln); border-radius: 12px; padding: 14px; direction: ltr; text-align: left; overflow: auto; font-size: .84rem; }
+  .doc table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 10px 0 18px; }
+  .doc th, .doc td { border-bottom: 1px solid var(--ln); padding: 8px; text-align: start; }
+  .doc th { color: var(--mut); font-size: .78rem; }
+  .doc .note { background: var(--card); border: 1px solid var(--ln); border-inline-start: 3px solid var(--gold); border-radius: 10px; padding: 12px 14px; color: var(--mut); font-size: .9rem; }
+  .back { display: inline-block; margin-bottom: 16px; }
+</style>
+</head>
+<body data-theme="dark">
+<header class="bar">
+  <div class="identity">
+    <div><strong>Eng Amer Karim</strong><span>باني المشروع</span></div>
+    <img src="assets/amer.png" alt="Eng Amer Karim" width="40" height="40" />
+  </div>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="28" height="28"><path d="M8 30c5-7 9 3 14-4s9 3 14-4 5 3 6 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><strong>PoolLab</strong><span>Documentation</span></div>
+  </div>
+</header>
+
+<article class="doc">
+  <a class="back" href="index.html">← رجوع للحاسبة</a>
+  <h1>PoolLab — كيف تُحسب المياه</h1>
+  <p class="sub">كل رقم في الصفحة يُحسب من قراءاتك وحجم مسبحك. لا جداول محفوظة ولا قيم تقريبية.</p>
+
+  <h2>1. الحجم أولًا</h2>
+  <p>كل الجرعات تُضرب في حجم الماء، لذلك الحجم هو أول ما يُحسب:</p>
+  <ul>
+    <li>مستطيل: <code>الطول × العرض × متوسط العمق</code></li>
+    <li>دائري: <code>π × (القطر/2)² × العمق</code></li>
+    <li>بيضاوي: <code>الطول × العرض × العمق × 0.785</code></li>
+  </ul>
+  <p>الناتج بالمتر المكعب ثم يُحوَّل إلى لترات وجالونات (1 م³ = 1000 لتر).</p>
+
+  <h2>2. مؤشر إشباع لانجليلييه</h2>
+  <p>نستخدم الصيغة الأصلية لا الجداول التقريبية:</p>
+  <pre>A = (log10(TDS) − 1) / 10
+B = −13.12 · log10(°C + 273) + 34.55
+C = log10(الصلابة الكلسية) − 0.4
+D = log10(القلوية الكربوناتية)
+pHs = (9.3 + A + B) − (C + D)
+LSI = pH − pHs</pre>
+  <table>
+    <thead><tr><th>المدى</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td>أقل من −0.3</td><td>ماء أكّال يهاجم الأسطح والمعدن</td></tr>
+      <tr><td>−0.3 إلى +0.3</td><td>متوازن</td></tr>
+      <tr><td>أكبر من +0.3</td><td>ماء قاعدي يرسّب الكلس</td></tr>
+    </tbody>
+  </table>
+  <p>أمثلة تحقق: ماء 7.5 pH، 27°م، 300 صلابة، 100 قلوية، 1000 TDS يخرج 0.03. نفس الماء بـpH 7.0 و150 صلابة و50 قلوية يخرج −1.18 (أكّال)، وpH 8.0 مع 600 صلابة و200 قلوية يخرج +1.17 (كلسي).</p>
+
+  <h2>3. الجرعات</h2>
+  <table>
+    <thead><tr><th>المادة</th><th>المعادلة</th><th>المعنى العملي</th></tr></thead>
+    <tbody>
+      <tr><td>بيكربونات الصوديوم</td><td><code>ΔTA × 0.0017 × لتر</code></td><td>1.7 جم لكل م³ لرفع القلوية 1 ppm</td></tr>
+      <tr><td>صودا آش</td><td><code>(ΔpH/0.1) × (لتر/10000) × 100</code></td><td>100 جم لكل 10 م³ لرفع pH 0.1</td></tr>
+      <tr><td>حمض الهيدروكلوريك (pH)</td><td><code>(ΔpH/0.1) × (لتر/10000) × 100</code></td><td>100 مل لكل 10 م³ لخفض pH 0.1</td></tr>
+      <tr><td>حمض (قلوية)</td><td><code>(ΔTA/10) × (لتر/10000) × 1000</code></td><td>1 لتر لكل 10 م³ لخفض TA 10 ppm</td></tr>
+      <tr><td>كلوريد الكالسيوم</td><td><code>(ΔCH/10) × (لتر/10000) × 150</code></td><td>150 جم لكل 10 م³ لرفع الصلابة 10 ppm</td></tr>
+      <tr><td>كلور سائل 12.5%</td><td><code>ΔFC × (لتر/10000) × 80</code></td><td>80 مل لكل 10 م³ لرفع الكلور الحر 1 ppm</td></tr>
+      <tr><td>ملح</td><td><code>(ΔSalt/100) × (لتر/10000) × 1000</code></td><td>1 كجم لكل 10 م³ لرفع الملح 100 ppm</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. الكلور والسيانوريك</h2>
+  <p>الحد الأدنى للكلور الحر يعتمد على CYA لا على رقم ثابت:</p>
+  <pre>الحد الأدنى = CYA / 30      (ولا يقل عن 1 ppm)
+الهدف       = الحد الأدنى × 1.5
+مستوى الصدمة = CYA / 10</pre>
+  <p>مع CYA = 40: الحد 1.33، الهدف 2.0، الصدمة 4.0 ppm.</p>
+
+  <h2>5. السجل</h2>
+  <p>القراءات تُحفظ في <code>localStorage</code> على جهازك فقط، ويُرسم منحنى pH وLSI مع الوقت. لا شيء يُرسل لأي سيرفر.</p>
+
+  <h2>6. حدود يجب معرفتها</h2>
+  <ul>
+    <li>الجرعات تقديرات هندسية مبنية على تركيبات قياسية؛ ابدأ بنصف الجرعة في المسابح الصغيرة أو عند حدود القراءة.</li>
+    <li>لا تعتمد على الأداة وحدها مع مياه شرب أو أحواض سمك أو مسابح علاجية.</li>
+    <li>الخلط بين حمض الكلور في وقت واحد ممنوع تمامًا — أضف كل مادة على حدة مع تشغيل الدورة.</li>
+  </ul>
+  <p class="note">الترشيح والتشغيل اليومي والتنظيف أهم من أي جرعة كيميائية. الأرقام تضبط الماء، لكن المعدات هي التي تحافظ عليه.</p>
+</article>
+
+<footer class="foot">
+  <div><strong>PoolLab</strong><span>مشروع من مشاريع Eng Amer Karim</span></div>
+  <div class="links"><a href="index.html">الحاسبة</a><a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع الرئيسي</a></div>
+</footer>
+</body>
+</html>
