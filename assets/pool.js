@@ -118,6 +118,8 @@ function calculate() {
   $('#f-ca').textContent = terms.C.toFixed(3);
   $('#f-ta').textContent = terms.D.toFixed(3);
   $('#f-tds').textContent = terms.A.toFixed(3);
+  const phsEl = document.getElementById('f-phs');
+  if (phsEl) phsEl.textContent = terms.pHs.toFixed(2);
 
   const rows = [
     ['ph', p.ph], ['fc', p.fc], ['ta', p.ta], ['ch', p.ch], ['cya', p.cya], ['salt', p.salt]
