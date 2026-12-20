@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PoolLab — Eng Amer Karim | كيمياء حمامات السباحة</title>
+<meta name="description" content="PoolLab — حاسبة كيمياء حمامات السباحة: مؤشر إشباع لانجليلييه، جرعات دقيقة بالجرام والملليلتر، وسجل قراءات. مشروع من مشاريع Eng Amer Karim." />
+<meta name="author" content="Eng Amer Karim" />
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M12 38c6-8 10 4 16-4s10 4 16-4 6 4 8 2' fill='none' stroke='%23c8f751' stroke-width='4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/pool.css" />
+</head>
+<body data-theme="dark">
+
+<header class="bar">
+  <div class="identity">
+    <div><strong>Eng Amer Karim</strong><span data-i18n="role">باني المشروع</span></div>
+    <img src="assets/amer.png" alt="Eng Amer Karim" width="40" height="40" />
+  </div>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="30" height="30"><path d="M8 30c5-7 9 3 14-4s9 3 14-4 5 3 6 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="16" r="4" fill="currentColor"/></svg>
+    <div><strong>PoolLab</strong><span data-i18n="tagline">كيمياء المسبح بأرقام دقيقة</span></div>
+  </div>
+  <div class="actions">
+    <button class="chip" id="btn-lang">EN</button>
+    <button class="chip" id="btn-theme">☾</button>
+    <a class="chip" href="docs.html" data-i18n="docs">التوثيق</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">ماء متوازن، محسوب</p>
+      <h1 data-i18n="title">اقرأ مياه مسبحك، واحسب الجرعة بالجرام</h1>
+      <p class="lede" data-i18n="lede">مؤشر إشباع لانجليلييه بالمعادلة الكاملة، وحدود لكل قراءة، وجرعات مبنية على حجم مسبحك الحقيقي — لا تخمين ولا «رشّة تقريبية».</p>
+    </div>
+    <div class="vol-card">
+      <h2 data-i18n="volTitle">حجم المسبح</h2>
+      <div class="vol-grid">
+        <label class="field"><span data-i18n="shape">الشكل</span>
+          <select id="sel-shape">
+            <option value="rect" data-i18n="sRect">مستطيل</option>
+            <option value="round" data-i18n="sRound">دائري</option>
+            <option value="oval" data-i18n="sOval">بيضاوي</option>
+          </select>
+        </label>
+        <label class="field"><span id="lbl-a" data-i18n="len">الطول (م)</span><input id="in-a" type="number" value="10" min="0.5" step="0.1" /></label>
+        <label class="field"><span id="lbl-b" data-i18n="wid">العرض (م)</span><input id="in-b" type="number" value="5" min="0.5" step="0.1" /></label>
+        <label class="field"><span data-i18n="depth">متوسط العمق (م)</span><input id="in-depth" type="number" value="1.5" min="0.3" step="0.1" /></label>
+      </div>
+      <div class="vol-out">
+        <b id="vol-litres">75,000</b><span data-i18n="litres">لتر</span>
+        <small id="vol-gallons">19,813 gal</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card readings">
+      <h2 data-i18n="readings">القراءات</h2>
+      <div class="read-grid">
+        <label class="field"><span>pH</span><input id="in-ph" type="number" value="7.9" min="5" max="9" step="0.05" /></label>
+        <label class="field"><span data-i18n="fc">كلور حر FC (ppm)</span><input id="in-fc" type="number" value="1.0" min="0" max="30" step="0.1" /></label>
+        <label class="field"><span data-i18n="ta">قلوية TA (ppm)</span><input id="in-ta" type="number" value="70" min="0" max="500" step="1" /></label>
+        <label class="field"><span data-i18n="ch">صلابة CH (ppm)</span><input id="in-ch" type="number" value="250" min="0" max="1500" step="1" /></label>
+        <label class="field"><span data-i18n="cya">سيانوريك CYA (ppm)</span><input id="in-cya" type="number" value="60" min="0" max="200" step="1" /></label>
+        <label class="field"><span data-i18n="temp">الحرارة (°C)</span><input id="in-temp" type="number" value="26" min="0" max="45" step="0.5" /></label>
+        <label class="field"><span data-i18n="salt">الملح (ppm)</span><input id="in-salt" type="number" value="3000" min="0" max="6000" step="50" /></label>
+        <label class="field"><span data-i18n="tds">TDS (ppm)</span><input id="in-tds" type="number" value="800" min="0" max="8000" step="50" /></label>
+      </div>
+      <button class="btn primary wide" id="btn-calc" data-i18n="calc">احسب</button>
+      <button class="btn ghost wide" id="btn-save" data-i18n="save">احفظ القراءة في السجل</button>
+    </div>
+
+    <div class="card result">
+      <h2 data-i18n="lsiTitle">مؤشر الإشباع LSI</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 200 110" width="100%">
+          <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--card2)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gauge-fill" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 252"/>
+        </svg>
+        <div class="gauge-value"><b id="lsi-value">0.00</b><span id="lsi-verdict">—</span></div>
+      </div>
+      <table class="factors">
+        <tbody>
+          <tr><td data-i18n="fTemp">B · معامل الحرارة</td><td id="f-temp">—</td></tr>
+          <tr><td data-i18n="fCa">C · معامل الكالسيوم</td><td id="f-ca">—</td></tr>
+          <tr><td data-i18n="fTa">D · معامل القلوية</td><td id="f-ta">—</td></tr>
+          <tr><td data-i18n="fTds">A · معامل TDS</td><td id="f-tds">—</td></tr>
+          <tr><td data-i18n="fPhs">pHs · درجة التشبّع</td><td id="f-phs">—</td></tr>
+        </tbody>
+      </table>
+      <div id="status-list" class="status-list"></div>
+    </div>
+  </section>
+
+  <section class="card advice">
+    <h2 data-i18n="adviceTitle">ما يجب فعله</h2>
+    <ul id="advice-list"><li class="muted" data-i18n="adviceEmpty">اضغط «احسب» لعرض الجرعات.</li></ul>
+  </section>
+
+  <section class="card log">
+    <div class="log-head">
+      <h2 data-i18n="logTitle">سجل القراءات</h2>
+      <button class="mini" id="btn-clear" data-i18n="clear">مسح السجل</button>
+    </div>
+    <canvas id="cv-chart" height="150"></canvas>
+    <div class="table-wrap"><table id="log-table"><thead><tr>
+      <th data-i18n="thDate">التاريخ</th><th>pH</th><th>FC</th><th>TA</th><th>CH</th><th>CYA</th><th>LSI</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><strong>PoolLab</strong><span data-i18n="foot">مشروع من مشاريع Eng Amer Karim</span></div>
+  <div class="links">
+    <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener" data-i18n="hub">الموقع الرئيسي</a>
+    <a href="docs.html" data-i18n="docs">التوثيق</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/pool.js"></script>
+</body>
+</html>
